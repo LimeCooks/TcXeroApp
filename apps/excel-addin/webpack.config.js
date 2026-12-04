@@ -95,13 +95,20 @@ module.exports = async (env, options) => {
       }),
     ],
     devServer: {
+      host: "localhost",
       hot: true,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-      },
+      proxy: [
+        {
+          pathFilter: "/api",
+          target: "http://127.0.0.1:3001",
+        },
+      ],
       server: {
         type: "https",
-        options: env.WEBPACK_BUILD || options.https !== undefined ? options.https : await getHttpsOptions(),
+        options:
+          env.WEBPACK_BUILD || options.https !== undefined
+            ? options.https
+            : await getHttpsOptions(),
       },
       port: process.env.npm_package_config_dev_server_port || 3000,
     },

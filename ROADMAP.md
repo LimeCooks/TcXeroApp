@@ -3,33 +3,26 @@
 
 ## Current Status
 
-The developer has:
+The npm workspace structure, TypeScript API, environment validation,
+configuration tests and HTTPS development proxy are implemented and verified.
 
-- Generated a Microsoft Excel Office Add-in project
-  using React and TypeScript.
-- Successfully launched the add-in inside Excel.
-- Received a proposed project-wide .gitignore.
-- Established the intended product architecture.
-
-The remainder of the application has not been confirmed
-as implemented.
-
-Inspect the repository to verify the current state.
+The API includes structured logging and graceful shutdown.
+Dependency audit findings remain open.
 
 ## Milestone 1 - Repository Foundation
 
 - [x] Generate Office Add-in project
 - [x] Launch add-in inside Excel
-- [ ] Verify Git configuration and .gitignore
-- [ ] Establish npm workspace structure
-- [ ] Establish frontend and backend boundaries
-- [ ] Initialize TypeScript backend
+- [x] Verify Git configuration and .gitignore
+- [x] Establish npm workspace structure
+- [x] Establish frontend and backend boundaries
+- [x] Initialize TypeScript backend
 - [ ] Configure shared TypeScript package
 - [ ] Configure local PostgreSQL
-- [ ] Configure environment validation
-- [ ] Configure frontend-to-backend HTTPS development routing
+- [x] Configure environment validation
+- [x] Configure frontend-to-backend HTTPS development routing
 - [ ] Establish linting and formatting conventions
-- [ ] Establish unit testing infrastructure
+- [x] Establish unit testing infrastructure
 - [ ] Establish CI validation pipeline
 - [ ] Document local development workflow
 
@@ -187,12 +180,4 @@ Keep this roadmap aligned with the actual repository.
 
 ## Current Next Step
 
-Inspect the generated Office Add-in project.
-
-Explain its existing structure and tooling to the developer.
-
-Guide the developer through establishing the intended
-monorepo and application foundation without replacing
-working components unnecessarily.
-
-Do not automatically implement the roadmap.
+Configure the shared TypeScript package.
