@@ -9,9 +9,11 @@
     "start": "npm run start --workspace=apps/excel-addin",
     "stop": "npm run stop --workspace=apps/excel-addin",
     "build:addin": "npm run build --workspace=apps/excel-addin",
-    "validate:addin": "npm run validate --workspace=apps/excel-addin"
+    "validate:addin": "npm run validate --workspace=apps/excel-addin",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }
