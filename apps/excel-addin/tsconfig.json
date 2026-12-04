@@ -1,0 +1,32 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"],
+  "compilerOptions": {
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "forceConsistentCasingInFileNames": true,
+    "jsx": "react",
+    "module": "ES2020",
+    "moduleResolution": "bundler",
+    "noImplicitReturns": true,
+    "noUnusedParameters": true,
+    "rootDir": "/src",
+    "outDir": "dist",
+    "sourceMap": true,
+    "target": "es6",
+    "lib": [
+      "es7",
+      "dom"
+    ],
+  },
+  "exclude": [
+    "node_modules"
+  ],
+  "ts-node": { 
+    "compilerOptions": {
+      "module": "commonjs"
+    },
+    "files": true 
+  }
+}

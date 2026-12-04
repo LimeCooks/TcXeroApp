@@ -1,0 +1,17 @@
+{
+  "name": "tcxeroapp",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=apps/excel-addin",
+    "stop": "npm run stop --workspace=apps/excel-addin",
+    "build:addin": "npm run build --workspace=apps/excel-addin",
+    "validate:addin": "npm run validate --workspace=apps/excel-addin"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
