@@ -199,10 +199,12 @@ apps/
 
 packages/
   shared/
-  tooling/
     src/
       types/
       schemas/
+  tooling/
+    eslint.config.mjs
+    package.json
 
 infrastructure/
 
