@@ -3,11 +3,9 @@
 
 ## Current Status
 
-The npm workspace structure, TypeScript API, environment validation,
-configuration tests and HTTPS development proxy are implemented and verified.
-
-The API includes structured logging and graceful shutdown.
-Dependency audit findings remain open.
+Both applications consume shared API contracts.
+The add-in's API client validates responses, with automated success
+and failure tests. All 14 tests pass.
 
 ## Milestone 1 - Repository Foundation
 
@@ -17,7 +15,7 @@ Dependency audit findings remain open.
 - [x] Establish npm workspace structure
 - [x] Establish frontend and backend boundaries
 - [x] Initialize TypeScript backend
-- [ ] Configure shared TypeScript package
+- [x] Configure shared TypeScript package
 - [ ] Configure local PostgreSQL
 - [x] Configure environment validation
 - [x] Configure frontend-to-backend HTTPS development routing
@@ -180,4 +178,4 @@ Keep this roadmap aligned with the actual repository.
 
 ## Current Next Step
 
-Configure the shared TypeScript package.
+Establish repository-wide linting and formatting conventions.
