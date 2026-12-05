@@ -12,9 +12,7 @@ export function readConfig(env: NodeJS.ProcessEnv): AppConfig {
   const result = configSchema.safeParse(env);
 
   if (!result.success) {
-    const fields = result.error.issues
-      .map((issue) => issue.path.join("."))
-      .join(", ");
+    const fields = result.error.issues.map((issue) => issue.path.join(".")).join(", ");
 
     throw new Error(`Invalid server configuration: ${fields}`);
   }

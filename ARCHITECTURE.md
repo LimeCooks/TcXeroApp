@@ -1,4 +1,3 @@
-
 # Project Architecture
 
 ## Product Vision
@@ -138,6 +137,7 @@ and reusable workbook templates.
 ## Planned Technology Stack
 
 Frontend:
+
 - React
 - TypeScript
 - Microsoft Office.js
@@ -146,6 +146,7 @@ Frontend:
 - Add-in-only XML manifest
 
 Backend:
+
 - Node.js
 - Express
 - TypeScript
@@ -153,10 +154,12 @@ Backend:
 - Xero REST APIs
 
 Persistence:
+
 - PostgreSQL
 - Prisma ORM
 
 Infrastructure:
+
 - Docker
 - Docker Compose
 - HTTPS reverse proxy
@@ -165,6 +168,7 @@ Infrastructure:
 - Dedicated cloud production infrastructure
 
 Repository:
+
 - TypeScript monorepo
 - npm workspaces
 
@@ -176,6 +180,7 @@ the reason and migration implications.
 
 ## Target Repository Structure
 
+```text
 apps/
   excel-addin/
     src/
@@ -194,6 +199,7 @@ apps/
 
 packages/
   shared/
+  tooling/
     src/
       types/
       schemas/
@@ -210,12 +216,15 @@ package.json
 package-lock.json
 .gitignore
 .env.example
+```
 
 Adapt this structure to the actual generated Office project
 without breaking its supported tooling.
+The tooling workspace holds repository lint configuration and dependencies separately from the Office add-in tooling.
 
 ## System Architecture
 
+```text
 Microsoft Excel
   -> React Task Pane
       -> Office.js -> Excel Workbook
@@ -227,6 +236,7 @@ Microsoft Excel
                     -> Dataset Execution Engine
                     -> PostgreSQL
                     -> Xero API
+```
 
 The frontend and backend should use a consistent,
 same-origin HTTPS deployment where practical.
@@ -265,6 +275,7 @@ for every Xero table.
 Introduce reusable concepts:
 
 DataSource:
+
 - Identifier
 - Display name
 - API operation
@@ -278,6 +289,7 @@ DataSource:
 - Supported transformations
 
 DatasetDefinition:
+
 - Identifier
 - Name
 - Source identifier
@@ -291,6 +303,7 @@ DatasetDefinition:
 - Definition version
 
 DatasetResult:
+
 - Column metadata
 - Normalized rows
 - Execution metadata
@@ -305,6 +318,7 @@ using server-side Xero credentials.
 
 ## Proposed API Surface
 
+```text
 GET    /api/auth/status
 GET    /api/auth/xero/connect
 GET    /api/auth/xero/callback
@@ -320,6 +334,7 @@ POST   /api/datasets
 PUT    /api/datasets/:id
 DELETE /api/datasets/:id
 POST   /api/datasets/execute
+```
 
 This is an initial API design, not an implemented contract.
 
@@ -383,6 +398,7 @@ part of the intended architecture.
 ## Deployment
 
 Development:
+
 - Local Excel installation
 - Sideloaded development manifest
 - HTTPS frontend development server
@@ -390,11 +406,13 @@ Development:
 - Local PostgreSQL container
 
 Staging:
+
 - Isolated hosted environment
 - Separate database and Xero application
 - Test organisations and controlled access
 
 Production:
+
 - Dedicated cloud infrastructure
 - Production HTTPS endpoint
 - Isolated database
@@ -408,6 +426,7 @@ Avoid exposing the database or internal services publicly.
 ## CI/CD
 
 Validation:
+
 - Dependency installation
 - Lint
 - Type checking
@@ -418,6 +437,7 @@ Validation:
 - Dependency security scanning
 
 Release:
+
 - Versioned container images
 - Container registry
 - Database migration controls

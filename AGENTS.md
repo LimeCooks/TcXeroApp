@@ -1,4 +1,3 @@
-
 # Development Agent Instructions
 
 ## Project Context

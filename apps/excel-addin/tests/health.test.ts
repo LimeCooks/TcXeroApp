@@ -6,9 +6,7 @@ afterEach(() => {
 });
 
 function mockResponse(body: string, status = 200) {
-  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
-    new Response(body, { status }),
-  );
+  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(new Response(body, { status }));
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
 }
@@ -31,13 +29,10 @@ test("rejects an HTTP failure before parsing its body", async () => {
   await expect(getHealth()).rejects.toThrow("API health request failed (503)");
 });
 
-test.each([null, {}, [], { status: "bad" }])(
-  "rejects invalid data: %j",
-  async (body) => {
-    mockResponse(JSON.stringify(body));
-    await expect(getHealth()).rejects.toThrow("Invalid API health response");
-  },
-);
+test.each([null, {}, [], { status: "bad" }])("rejects invalid data: %j", async (body) => {
+  mockResponse(JSON.stringify(body));
+  await expect(getHealth()).rejects.toThrow("Invalid API health response");
+});
 
 test("rejects malformed JSON", async () => {
   mockResponse("not JSON");

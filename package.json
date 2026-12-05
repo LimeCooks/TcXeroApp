@@ -13,9 +13,13 @@
     "pretest": "npm run build --workspace=shared",
     "test": "vitest run",
     "pretypecheck": "npm run build --workspace=shared",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "npm run lint --workspace=packages/tooling && npm run lint --workspace=apps/excel-addin",
     "typecheck": "tsc --noEmit -p apps/excel-addin/tsconfig.json && tsc --noEmit -p apps/api/tsconfig.json && tsc --noEmit -p apps/api/tests/tsconfig.json  && tsc --noEmit -p apps/excel-addin/tests/tsconfig.json"
   },
   "devDependencies": {
+    "prettier": "3.10.2",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }

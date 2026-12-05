@@ -1,11 +1,8 @@
-
 # Development Roadmap
 
 ## Current Status
 
-Both applications consume shared API contracts.
-The add-in's API client validates responses, with automated success
-and failure tests. All 14 tests pass.
+Repository linting and formatting checks are configured and passing.
 
 ## Milestone 1 - Repository Foundation
 
@@ -19,7 +16,7 @@ and failure tests. All 14 tests pass.
 - [ ] Configure local PostgreSQL
 - [x] Configure environment validation
 - [x] Configure frontend-to-backend HTTPS development routing
-- [ ] Establish linting and formatting conventions
+- [x] Establish linting and formatting conventions
 - [x] Establish unit testing infrastructure
 - [ ] Establish CI validation pipeline
 - [ ] Document local development workflow
@@ -178,4 +175,4 @@ Keep this roadmap aligned with the actual repository.
 
 ## Current Next Step
 
-Establish repository-wide linting and formatting conventions.
+Establish CI validation pipeline

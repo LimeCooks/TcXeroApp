@@ -1,0 +1,14 @@
+{
+  "name": "@tcxero/tooling",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "cd ../.. && eslint --config packages/tooling/eslint.config.mjs \"apps/api/**/*.ts\" \"apps/excel-addin/tests/**/*.ts\" \"packages/shared/**/*.ts\""
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "typescript-eslint": "8.74.0"
+  }
+}

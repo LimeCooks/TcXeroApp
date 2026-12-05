@@ -22,7 +22,8 @@ test("rejects missing settings", () => {
 test.each(["", "0", "65536", "3.5", "fake-secret"])(
   "rejects invalid port %j without exposing its value",
   (port) => {
-    expect(() => readConfig({ ...validSettings, PORT: port }))
-      .toThrow(/^Invalid server configuration: PORT$/);
-  },
+    expect(() => readConfig({ ...validSettings, PORT: port })).toThrow(
+      /^Invalid server configuration: PORT$/
+    );
+  }
 );
