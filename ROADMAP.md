@@ -2,7 +2,9 @@
 
 ## Current Status
 
-Local PostgreSQL is configured and validated.
+Milestone 1 is complete and validated.
+
+Approved development dependency exceptions expire on 5 January 2027.
 
 ## Milestone 1 - Repository Foundation
 
@@ -19,7 +21,7 @@ Local PostgreSQL is configured and validated.
 - [x] Establish linting and formatting conventions
 - [x] Establish unit testing infrastructure
 - [x] Establish CI validation pipeline
-- [ ] Document local development workflow
+- [x] Document local development workflow
 
 ## Milestone 2 - Authentication and Organisations
 
@@ -175,4 +177,4 @@ Keep this roadmap aligned with the actual repository.
 
 ## Current Next Step
 
-Document local development workflow.
+Review and merge the Milestone 1 PR into develop.
