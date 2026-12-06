@@ -83,5 +83,16 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
 
-      - name: Audit locked dependencies
-        run: npm audit --package-lock-only --include=dev
+      - name: Audit production dependencies
+        run: npm audit --package-lock-only --omit=dev --audit-level=low
+
+      - name: Install audit tooling
+        run: >-
+          npm ci
+          --workspace=packages/tooling
+          --include-workspace-root=false
+          --include=dev
+          --ignore-scripts
+
+      - name: Audit all dependencies
+        run: npx --no-install audit-ci --config audit-ci.jsonc

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/IBM/audit-ci/v7.1.1/docs/schema.json",
+  "package-manager": "npm",
+  "low": true,
+  "pass-enoaudit": false,
+  "show-found": true,
+  "show-not-found": true,
+  "report-type": "important",
+  "extra-args": ["--package-lock-only", "--include=dev"],
+
+  // Approved by the project maintainer on 2026-12-06 for development tooling only.
+  // These findings originate in the Microsoft Office/M365 tooling dependency chain.
+  // Risks include authentication data disclosure, file overwrite and denial of service.
+  // Compatible upstream fixes were unavailable when this exception was approved.
+  // Owner: project maintainer. Review upstream fixes weekly, starting 2026-12-13.
+  // Remove resolved entries. No automatic renewal or production release approval.
+  // Expiry: start of 2027-01-05, Halifax time.
+  // These paths match npm's audit report, not full ancestry or package versions.
+  // Always run the separate production audit without exceptions.
+  "allowlist": [
+    {
+      "GHSA-xcx6-jx8p-x3h5|@microsoft/m365agentstoolkit-cli>@azure/msal-node": {
+        "active": true,
+        "expiry": "2027-01-05T00:00:00-04:00",
+      },
+    },
+    { "GHSA-qxr8-q827-836c|glob": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-c6wh-w8c3-cv3g|glob": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    {
+      "GHSA-g3hv-75wg-m249|glob>minimatch": {
+        "active": true,
+        "expiry": "2027-01-05T00:00:00-04:00",
+      },
+    },
+    {
+      "GHSA-c859-jr93-m5j4|glob>minimatch": {
+        "active": true,
+        "expiry": "2027-01-05T00:00:00-04:00",
+      },
+    },
+    { "GHSA-25mm-r35j-6hgm|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-mhqm-9wj8-w7r4|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-jmj2-9c5q-vw73|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-hqgx-p3r3-2cfg|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-gvrf-jx37-rjv5|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-6wwr-g865-f46r|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-4pf9-5fpx-xmr6|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-3wwj-8j6r-q339|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-98v3-7xjr-fg83|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-wpwg-r92p-fjjh|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-rgjp-p5j7-w36x|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-qv2w-fc3h-pm27|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-p96f-8xj2-g85p|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-mpg7-vg3p-wc3m|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-ffhw-4r4q-5cwv|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-7c32-79xj-j3jp|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-72fp-85cc-g945|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-xm6h-2993-3ch9|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-9hmx-4f52-v64x|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+    { "GHSA-9239-v992-p74f|tar": { "active": true, "expiry": "2027-01-05T00:00:00-04:00" } },
+  ],
+}
