@@ -1,0 +1,27 @@
+{
+  "name": "tcxeroapp",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=apps/excel-addin",
+    "stop": "npm run stop --workspace=apps/excel-addin",
+    "build:addin": "npm run build --workspace=apps/excel-addin",
+    "validate:addin": "npm run validate --workspace=apps/excel-addin",
+    "pretest": "npm run build --workspace=shared",
+    "test": "vitest run",
+    "pretypecheck": "npm run build --workspace=shared",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "npm run lint --workspace=packages/tooling && npm run lint --workspace=apps/excel-addin",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build --workspace=apps/api && npm run build:addin && npm run validate:addin",
+    "typecheck": "tsc --noEmit -p apps/excel-addin/tsconfig.json && tsc --noEmit -p apps/api/tsconfig.json && tsc --noEmit -p apps/api/tests/tsconfig.json  && tsc --noEmit -p apps/excel-addin/tests/tsconfig.json"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

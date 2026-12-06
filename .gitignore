@@ -1,0 +1,117 @@
+# ==================================================
+# Dependencies
+# ==================================================
+node_modules/
+.npm/
+.pnpm-store/
+
+# ==================================================
+# Build Outputs
+# ==================================================
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# ==================================================
+# Environment Variables & Secrets
+# ==================================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+secrets/
+*.key
+*.pfx
+*.p12
+
+# ==================================================
+# Office Add-in Development
+# ==================================================
+.office-addin-dev-certs/
+.office-addin-debugging/
+certs/
+~$*.xlsx
+~$*.xlsm
+
+# ==================================================
+# Testing & Coverage
+# ==================================================
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ==================================================
+# Build & Tooling Caches
+# ==================================================
+.cache/
+.parcel-cache/
+.eslintcache
+.webpack-cache/
+.turbo/
+.vite/
+
+# ==================================================
+# Logs
+# ==================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==================================================
+# Database & Local Persistence
+# ==================================================
+postgres-data/
+pgdata/
+backups/
+*.sqlite
+*.sqlite3
+*.dump
+
+# ==================================================
+# Docker
+# ==================================================
+docker-compose.override.yml
+compose.override.yaml
+
+# ==================================================
+# Local Financial Data
+# ==================================================
+local-data/
+exports/
+imports/
+
+# ==================================================
+# IDE & Editor
+# ==================================================
+.idea/
+.vs/
+*.swp
+*.swo
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ==================================================
+# Operating System
+# ==================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==================================================
+# Temporary Files
+# ==================================================
+tmp/
+temp/
+*.tmp
+*.bak
