@@ -2,7 +2,7 @@
 
 ## Current Status
 
-Repository linting and formatting checks are configured and passing.
+Local PostgreSQL is configured and validated.
 
 ## Milestone 1 - Repository Foundation
 
@@ -13,12 +13,12 @@ Repository linting and formatting checks are configured and passing.
 - [x] Establish frontend and backend boundaries
 - [x] Initialize TypeScript backend
 - [x] Configure shared TypeScript package
-- [ ] Configure local PostgreSQL
+- [x] Configure local PostgreSQL
 - [x] Configure environment validation
 - [x] Configure frontend-to-backend HTTPS development routing
 - [x] Establish linting and formatting conventions
 - [x] Establish unit testing infrastructure
-- [ ] Establish CI validation pipeline
+- [x] Establish CI validation pipeline
 - [ ] Document local development workflow
 
 ## Milestone 2 - Authentication and Organisations
@@ -175,4 +175,4 @@ Keep this roadmap aligned with the actual repository.
 
 ## Current Next Step
 
-Establish CI validation pipeline
+Document local development workflow.
